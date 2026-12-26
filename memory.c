@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "pgm.h"
 
-/* Xin bo nho cho anh */
+//Xin bộ nhớ cho ảnh
 unsigned char **grid_alloc(int width, int height)
 {
     if (width <= 0 || height <= 0) {
@@ -27,7 +27,7 @@ unsigned char **grid_alloc(int width, int height)
     return px;
 }
 
-/* Tra bo nho: tung hang truoc, mang con tro sau */
+//Trả bộ nhớ: từng hàng trước, từng con trỏ sau
 void grid_free(unsigned char **px, int height)
 {
     if (px == NULL) {
