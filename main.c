@@ -20,7 +20,11 @@ int main(int argc, char *argv[])
         return 1;
     }
     char *cmd = argv[3];
-
+    int can_so = strcmp(cmd, "--brightness") == 0 || strcmp(cmd, "--contrast") == 0;
+    if (argc != (can_so ? 5 : 4)) {
+        printf("Loi: thieu hoac thua tham so cho lenh %s\n", cmd);
+        return 1;
+    }
     /* 3. Doc anh */
     Image img;
     if (pgm_load(argv[1], &img) != 0) {
