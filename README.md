@@ -29,10 +29,10 @@ Mac dinh ghi P5; them --ascii de ghi P2. Moi lan chay mot lenh.
 | File | Noi dung | Nguoi lam |
 |---|---|---|
 | pgm.h | Khai bao chung | Ca nhom |
-| memory.c, rotate.c | Cap phat, giai phong, xoay | A |
-| transform.c | Dao mau, lat, do sang, tuong phan | B |
-| io.c | Doc, ghi PGM | C |
-| main.c, Makefile, README.md | Dong lenh, xu ly loi | D |
+| memory.c, rotate.c | Cap phat, giai phong, xoay | Duong Thuy Trang |
+| transform.c | Dao mau, lat, do sang, tuong phan | Hua Uyen Phuong |
+| io.c | Doc, ghi PGM | Tran Tuan Anh |
+| main.c, Makefile, README.md | Dong lenh, xu ly loi | Doan Anh Duc |
 
 ## Kiem thu loi
 
