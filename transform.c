@@ -1,5 +1,5 @@
 #include "pgm.h"
-
+#include <stdlib.h>
 void invert(Image *img) {
     int hang, cot;
     int gia_tri_max;
