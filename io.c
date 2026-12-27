@@ -138,6 +138,13 @@ int pgm_load(const char *path, Image *img) {
                 fclose(fp);
                 return PGM_ERR_DATA;
             }
+            for (int x = 0; x < width; ++x) {
+    if (px[y][x] > maxval) {
+        grid_free(px, height);
+        fclose(fp);
+        return PGM_ERR_DATA;
+    }
+}
         }
     } else {
         for (int y = 0; y < height; ++y) {
