@@ -2,7 +2,8 @@
 #include <string.h>
 #include "pgm.h"
 
-int main(int argc, char *argv[])
+/* Che do dong lenh: go het mot lan */
+static int chay_lenh(int argc, char *argv[])
 {
     /* 1. Muon ghi dang P2 thi them --ascii o cuoi */
     int binary = 1;
@@ -70,4 +71,105 @@ int main(int argc, char *argv[])
     /* 6. Tra bo nho */
     image_free(&img);
     return ok ? 0 : 1;
+}
+
+/* Doc mot dong tu ban phim, bo ky tu xuong dong */
+static int doc_dong(const char *cau_hoi, char *s, int n)
+{
+    printf("%s", cau_hoi);
+    fflush(stdout);
+    if (fgets(s, n, stdin) == NULL) return 0;
+    s[strcspn(s, "\r\n")] = '\0';
+    return 1;
+}
+
+/* Che do menu: mo anh mot lan, chon so de xu ly */
+static int chay_menu(void)
+{
+    char dong[260];
+    Image img;
+
+    /* 1. Mo anh, sai ten thi hoi lai */
+    for (;;) {
+        if (!doc_dong("Ten anh can mo (Enter de thoat): ", dong, sizeof dong) ||
+            dong[0] == '\0') return 0;
+        if (pgm_load(dong, &img) == 0) break;
+        printf("Loi: khong doc duoc anh %s\n", dong);
+    }
+
+    /* 2. Lap lai menu den khi chon 0 */
+    for (;;) {
+        printf("\n===== MENU (anh %d x %d) =====\n", img.width, img.height);
+        printf("1. Xoay cung chieu kim dong ho\n");
+        printf("2. Xoay nguoc chieu kim dong ho\n");
+        printf("3. Lat trai/phai\n");
+        printf("4. Lat tren/duoi\n");
+        printf("5. Dao mau\n");
+        printf("6. Chinh do sang\n");
+        printf("7. Chinh tuong phan\n");
+        printf("8. Luu anh\n");
+        printf("0. Thoat\n");
+
+        int chon, so;
+        double he_so;
+        if (!doc_dong("Chon: ", dong, sizeof dong)) break;
+        if (sscanf(dong, "%d", &chon) != 1) chon = -1;
+        if (chon == 0) break;
+
+        if (chon == 1) {
+            if (rotate_cw(&img) == 0) printf("Da xoay.\n");
+            else printf("Loi: khong du bo nho\n");
+        } else if (chon == 2) {
+            if (rotate_ccw(&img) == 0) printf("Da xoay.\n");
+            else printf("Loi: khong du bo nho\n");
+        } else if (chon == 3) {
+            flip_horizontal(&img);
+            printf("Da lat.\n");
+        } else if (chon == 4) {
+            flip_vertical(&img);
+            printf("Da lat.\n");
+        } else if (chon == 5) {
+            invert(&img);
+            printf("Da dao mau.\n");
+        } else if (chon == 6) {
+            if (doc_dong("Do sang (-255 den 255): ", dong, sizeof dong) &&
+                sscanf(dong, "%d", &so) == 1 && so >= -255 && so <= 255) {
+                adjust(&img, 1.0, so);
+                printf("Da chinh do sang.\n");
+            } else {
+                printf("Loi: gia tri khong hop le\n");
+            }
+        } else if (chon == 7) {
+            if (doc_dong("Tuong phan (0 den 10): ", dong, sizeof dong) &&
+                sscanf(dong, "%lf", &he_so) == 1 && he_so >= 0 && he_so <= 10) {
+                adjust(&img, he_so, 0);
+                printf("Da chinh tuong phan.\n");
+            } else {
+                printf("Loi: gia tri khong hop le\n");
+            }
+        } else if (chon == 8) {
+            char kieu[16];
+            if (!doc_dong("Ten file ket qua: ", dong, sizeof dong) || dong[0] == '\0' ||
+                !doc_dong("Dinh dang (1 = P5, 2 = P2): ", kieu, sizeof kieu) ||
+                (strcmp(kieu, "1") != 0 && strcmp(kieu, "2") != 0)) {
+                printf("Loi: chua luu, thong tin khong hop le\n");
+            } else if (pgm_save(dong, &img, kieu[0] == '1') != 0) {
+                printf("Loi: khong luu duoc anh %s\n", dong);
+            } else {
+                printf("Da luu: %s\n", dong);
+            }
+        } else {
+            printf("Loi: hay chon so tu 0 den 8\n");
+        }
+    }
+
+    /* 3. Tra bo nho */
+    image_free(&img);
+    return 0;
+}
+
+int main(int argc, char *argv[])
+{
+    if (argc == 1) return chay_menu();   /* khong go gi them: mo menu */
+    return chay_lenh(argc, argv);        /* co tham so: chay nhu cu */
 }
